@@ -33,10 +33,10 @@ function App() {
               <button
                   type="button"
                   onClick={() => setZdjecia((prev) =>
-                    prev.map((zdjecie) =>
-                      zdjecie.id === zdjecie.id
-                        ? { ...zdjecie, downloads: zdjecie.downloads + 1 }
-                        : zdjecie
+                    prev.map((element) =>
+                      element.id === zdjecie.id
+                        ? { ...element, downloads: element.downloads + 1 }
+                        : element
                     )
                   )}
                 >
