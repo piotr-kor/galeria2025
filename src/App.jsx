@@ -19,17 +19,18 @@ function App() {
   ];
 
   const [zdjecia, setZdjecia] = useState(poczatkoweDane);
+                                //destructuring bo useState zwraca [aktualnaWartosc, funkcjaDoZmiany]
 
-  const [kwiaty, setKwiaty] = useState(true);
+  const [kwiaty, setKwiaty] = useState(true);     
   const [zwierzeta, setZwierzeta] = useState(true);
   const [samochody, setSamochody] = useState(true);
 
 
-  function pobierz(id) {
+  function powieksz(id) {
     setZdjecia(
       zdjecia.map((zdjecie) =>
         zdjecie.id === id
-          ? { ...zdjecie, downloads: zdjecie.downloads + 1 }
+          ? { ...zdjecie, downloads: zdjecie.downloads + 1 }  // w kopii obiektu zmieniamy downloads
           : zdjecie
       )
     );
@@ -40,35 +41,34 @@ function App() {
 
       <h1>Kategorie zdjęć</h1>
 
-      <div className="form-switch">
-        <label>
-          <input
+      <div className="form-check-inline form-switch">
+        <input
             className="form-check-input"
             type="checkbox"
             checked={kwiaty}
             onChange={() => setKwiaty(!kwiaty)}
-          />
-          Kwiaty
-        </label>
+        />
+        <label className="form-check-label">Kwiaty</label>
+      </div>
 
-        <label >
-          <input
+      <div className="form-check-inline form-switch">
+        <input
+            className="form-check-input"
             type="checkbox"
             checked={zwierzeta}
             onChange={() => setZwierzeta(!zwierzeta)}
           />
-          Zwierzęta
-        </label>
+        <label className="form-check-label">Zwierzęta</label>
+      </div>
 
-        <label >
-          <input
+      <div className="form-check-inline form-switch">
+        <input
+            className="form-check-input"
             type="checkbox"
             checked={samochody}
             onChange={() => setSamochody(!samochody)}
           />
-          Samochody
-        </label>
-
+        <label className="form-check-label">Samochody</label>
       </div>
 
 
@@ -88,14 +88,13 @@ function App() {
                   className="img-fluid rounded m-1"
                   src={`/src/assets/${zdjecie.filename}`}
                   alt={zdjecie.alt}
-                  style={{ maxHeight: "250px" }}
                 />
 
                 <h4>Liczba pobrań: {zdjecie.downloads}</h4>
 
                 <button
                   className="btn btn-success"
-                  onClick={() => pobierz(zdjecie.id)}
+                  onClick={() => powieksz(zdjecie.id)}
                 >
                   Pobierz
                 </button>
@@ -104,7 +103,7 @@ function App() {
             );
           }
 
-          return null;
+          return null;  // bo map powinien zwrócić przynajmniej null
         })}
 
       </div>
